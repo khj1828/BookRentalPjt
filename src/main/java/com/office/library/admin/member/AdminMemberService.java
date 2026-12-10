@@ -8,12 +8,14 @@ public class AdminMemberService {
 	
 	final private String CLASS_NAME = "[AdminMemberService] ";
 	
+	//@Autowired
+	final private AdminMemberDao adminMemberDao;
+	
 	final static public int ADMIN_ACCOUNT_ALREADY_EXIST = 0;
 	final static public int ADMIN_ACCOUNT_CREATE_SUCCESS = 1;
 	final static public int ADMIN_ACCOUNT_CREATE_FAIL= -1;
 	
-	//@Autowired
-	final private AdminMemberDao adminMemberDao;
+	
 	@Autowired
 	public AdminMemberService(AdminMemberDao adminMemberDao) {
 		this.adminMemberDao = adminMemberDao;

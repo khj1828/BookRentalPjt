@@ -3,12 +3,12 @@
 <script>
 
 	function createAccountForm() {
-		consol.log('createAccountForm()')
+		console.log('createAccountForm()');
 		
 		let form = document.create_account_form;
 		if (form.a_m_id.value === '') {
 			alert('INPUT ADMIN ID!!');
-			form.a_m_id.focus(;)
+			form.a_m_id.focus();
 		} else if (form.a_m_pw.value === '') {
 			alert('INPUT ADMIN PW!!');
 			form.a_m_pw.focus();
@@ -17,9 +17,9 @@
 			alert('INPUT ADMIN PW AGAIN!!');
 			form.a_m_pw_again.focus();
 			
-		} else if (form.a_m_pw_.value !== form.a_m_pw_again.value ) {
+		} else if (form.a_m_pw.value !== form.a_m_pw_again.value ) {
 			alert('Please check your password again!!');
-			form.a_m_pw_.value = '';
+			form.a_m_pw.value = '';
 			form.a_m_pw_again.value = '';
 			form.a_m_pw.focus();
 			

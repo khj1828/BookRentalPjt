@@ -4,7 +4,7 @@ footer {
 	border-top: 1px solid #d9d9d9;
 }
 
-footer_wrap {
+#footer_wrap {
 	width: 1200px;
 	margin: 0 auto;
 }

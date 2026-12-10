@@ -1,6 +1,7 @@
 package com.office.library.admin.member;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -10,6 +11,7 @@ public class AdminMemberService {
 	
 	//@Autowired
 	final private AdminMemberDao adminMemberDao;
+	final private PasswordEncoder passwordEncoder;
 	
 	final static public int ADMIN_ACCOUNT_ALREADY_EXIST = 0;
 	final static public int ADMIN_ACCOUNT_CREATE_SUCCESS = 1;
@@ -17,8 +19,9 @@ public class AdminMemberService {
 	
 	
 	@Autowired
-	public AdminMemberService(AdminMemberDao adminMemberDao) {
+	public AdminMemberService(AdminMemberDao adminMemberDao, PasswordEncoder passwordEncoder) {
 		this.adminMemberDao = adminMemberDao;
+		this.passwordEncoder = passwordEncoder;
 	}
 	
 	
@@ -31,6 +34,10 @@ public class AdminMemberService {
 		int result = 0;
 		//회원가입
 		if (!isMember) {
+			
+			String encodedPassword = passwordEncoder.encode(adminMemberDto.getA_m_pw());
+			adminMemberDto.setA_m_pw(encodedPassword);
+			
 			result = adminMemberDao.insertAdminAccount(adminMemberDto);
 			
 			if (result > 0) {

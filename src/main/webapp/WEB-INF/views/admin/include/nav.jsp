@@ -5,7 +5,43 @@
 <link href="<c:url value='/resources/css/admin/include/nav.css'/>" rel="stylesheet" type="text/css">
 <nav>
 		<div id="nav_wrap">
+			<%
+				Object object = session.getAttribute("signInedAdminMemberID");
+			if  (object != null) {
+			
+			%>
+			
 			<div class="menu">
+				<ul>
+					
+					
+					<li><a href="<c:url value='/admin/member/logoutConFirm'/>">로그아웃</a></li> 
+					<li><a href="#none">계정수정</a></li> 
+					
+					<c:if test="${signInedAdminMemberID eq 'super admin'}">
+						<li><a href="<c:url value='/admin/member/listupAdmin'/>">관리자 목록</a></li>
+					</c:if>
+					
+					<li><a href="#none">대출도서</a></li> 
+					<li><a href="#none">전체도서</a></li> 
+					<li><a href="#none">희망도서(입고처리)</a></li> 
+					<li><a href="#none">도서등록</a></li> 
+					
+				</ul>
+			</div>
+			<%
+				} else {
+			%>
+			<div class="menu">
+				<ul>
+					<li><a href="<c:url value='/admin/member/loginForm'/>">로그인</a></li> 
+					<li><a href="<c:url value='/admin/member/createAccountForm'/>">회원가입</a></li> 
+				</ul>
+			</div>
+			<%
+				}
+			%>
+			<%-- <div class="menu">
 				<ul>
 					
 					<li><a href="<c:url value='/admin/member/loginForm'/>">로그인</a></li> 
@@ -19,7 +55,7 @@
 					<li><a href="#none">도서등록</a></li> 
 					
 				</ul>
-			</div>
+			</div> --%>
 			
 			<div class="search">
 				<form action="" method="get" name="search_book_form">

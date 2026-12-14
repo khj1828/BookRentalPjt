@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.ModelAndView;
 
 import com.mysql.cj.Session;
 
@@ -110,19 +111,45 @@ public class AdminMemberController {
 	}
 	
 	/*
-	 * 관리자 목록
+	 * 관리자 목록 사용자가 관리자 목록get요청 서비스한테 가져오라해서 가져옴 프론트로 넘기기위해 model씀
+	 * model방식
+	 */
+	/*
+	 * @GetMapping("/listupAdmin") public String listupAdmin(Model model) {
+	 * System.out.println(CLASS_NAME.concat("listupAdmin()"));
+	 * 
+	 * String nextPage = "admin/member/listup_admins";
+	 * 
+	 * List<AdminMemberDto> adminMemberDtos = adminMemberService.listupAdmin();
+	 * 
+	 * model.addAttribute("adminMemberDtos",adminMemberDtos);
+	 * 
+	 * return nextPage;
+	 * 
+	 * 
+	 * }
+	 */
+	
+	
+	/*
+	 * 관리자 목록 - model & view  mdelandview 방식
+	 * Model : 서버에서 클라이언트로 데이터만 전송할 때 사용
+	 * modelAndView : 서버에서 클라이언트로 데이터&뷰 까지 담당할 때
 	 */
 	@GetMapping("/listupAdmin")
-	public String listupAdmin(Model model) {
+	public ModelAndView listupAdmin() {
 		System.out.println(CLASS_NAME.concat("listupAdmin()"));
 		
 		String nextPage = "admin/member/listup_admins";
 		
 		List<AdminMemberDto> adminMemberDtos = adminMemberService.listupAdmin();
 		
-		model.addAttribute("adminMemberDtos",adminMemberDtos);
+		ModelAndView modelAndView = new ModelAndView();
+		modelAndView.setViewName(nextPage);
+		modelAndView.addObject("adminMemberDtos", adminMemberDtos);
 		
-		return nextPage;
+		
+		return modelAndView;
 		
 	
 	}
@@ -138,5 +165,42 @@ public class AdminMemberController {
 		return nextPage;
 		
 	}
+	
+	/*
+	 * 계정수정 양식
+	 */
+	@GetMapping("/modifyAccountForm")
+	public String modifyAccountForm(HttpSession session, Model model) {
+		System.out.println(CLASS_NAME.concat("modifyAccountForm()"));
+		
+		String nextPage = "admin/member/modify_account_form";
+		
+		Object object = session.getAttribute("signInedAdminMemberID");
+		
+		AdminMemberDto signInedAdminMemberDto =
+				adminMemberService.modifyAccountForm(String.valueOf(object));
+		
+		model.addAttribute("signInedAdminMemberDto", signInedAdminMemberDto);
+		
+		return nextPage;
+	}
+	
+	@PostMapping("/modifyAccountConFirm")
+	
+	public String modifyAccountConFirm(AdminMemberDto adminMemberDto) {
+		System.out.println(CLASS_NAME.concat("modifyAccountConFirm()"));
+		
+		String nextPage = "admin/member/modify_account_ok";
+		
+		
+		int result = adminMemberService.modifyAccountConFirm(adminMemberDto);
+		
+		if(result <= 0) {
+			nextPage = "admin/member/modify_account_ng";
+		}
+		return nextPage;
+	
+	}
+	
 	
 }

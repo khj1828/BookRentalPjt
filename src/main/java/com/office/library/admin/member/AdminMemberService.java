@@ -116,5 +116,28 @@ public class AdminMemberService {
 
 
 
+	public AdminMemberDto modifyAccountForm(String a_m_id) {
+		System.out.println(CLASS_NAME.concat("modifyAccountForm()"));
+		
+		AdminMemberDto selectedAdminMemberDto = adminMemberDao.selectAdminMemberByAMId(a_m_id);
+
+		return selectedAdminMemberDto;
+	}
+
+
+
+	public int modifyAccountConFirm(AdminMemberDto adminMemberDto) {
+		System.out.println(CLASS_NAME.concat("modifyAccountConFirm()"));
+		
+		String encodedPassword = passwordEncoder.encode(adminMemberDto.getA_m_pw());
+		adminMemberDto.setA_m_pw(encodedPassword);
+		
+		
+		
+		return  adminMemberDao.updateMemberByAMNo(adminMemberDto);
+	}
+
+
+
 
 }

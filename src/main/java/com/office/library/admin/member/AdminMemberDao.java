@@ -328,7 +328,7 @@ public class AdminMemberDao {
 		System.out.println(CLASS_NAME.concat("selectAdminMIdAndMNameAndMMail()"));
 		
 		String sql = "select * from tbl_admin_member "
-				+ "where a_m_id = ? And a_m_name = ? And a_m_mail"
+				+ "where a_m_id = ? And a_m_name = ? And a_m_mail =?";
 		
 List<AdminMemberDto> adminMemberDtos = new ArrayList<AdminMemberDto>();
 		
@@ -370,7 +370,7 @@ List<AdminMemberDto> adminMemberDtos = new ArrayList<AdminMemberDto>();
 	
 	}
 
-	public void updatePassword(String a_m_id, String encodedNewPassword) {
+	public int updatePassword(String a_m_id, String encodedNewPassword) {
 		System.out.println(CLASS_NAME.concat("updatePassword()"));
 		
 		String sql = "update tbl_admin_member "

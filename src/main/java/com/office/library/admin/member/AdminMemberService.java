@@ -32,7 +32,7 @@ public class AdminMemberService {
 	@Autowired
 	public AdminMemberService(
 			AdminMemberDao adminMemberDao, 
-			PasswordEncoder passwordEncoder
+			PasswordEncoder passwordEncoder,
 			JavaMailSenderImpl javaMailSenderImpl) {
 		this.adminMemberDao = adminMemberDao;
 		this.passwordEncoder = passwordEncoder;
@@ -167,7 +167,7 @@ public class AdminMemberService {
 		int result = 0;
 		if (authenticatedAdminMemberDto != null) {
 			String newPassword = createNewPassword(); //8자리 새 비밀번호 
-			adminMemberDao.updatePassword(
+			result = adminMemberDao.updatePassword(
 									authenticatedAdminMemberDto.getA_m_id(), 
 									passwordEncoder.encode(newPassword));
 			
@@ -208,17 +208,18 @@ public class AdminMemberService {
 			
 			if (index % 2 == 0) {
 			stringBuffer.append(String.valueOf(chars[index]).toUpperCase());
-		} else {
+			} else {
 			stringBuffer.append(String.valueOf(chars[index]).toLowerCase());
-		}
-			
-			System.out.println(CLASS_NAME.concat("Nes PW: " + stringBuffer.toString()));
+			}
+		}		
+		
+		System.out.println(CLASS_NAME.concat("Nes PW: " + stringBuffer.toString()));
 		
 		return stringBuffer.toString();
 	 }
 
 
-	}
+	
 	
 	private void sendNewPasswordByMail(String toMailAddr, String newPassword) {
 		System.out.println(CLASS_NAME.concat("sendNewPasswordByMail()"));

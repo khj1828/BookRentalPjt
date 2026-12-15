@@ -31,7 +31,7 @@
 				name="modify_account_form" 
 				method="POST">
 				
-				<input type="hidden" name=a_m_name" value="${signInedAdminMemberDto.a_m_no}" >
+				<input type="hidden" name="a_m_no" value="${signInedAdminMemberDto.a_m_no}" >
 				
 				<input type="text" name="a_m_id" value="${signInedAdminMemberDto.a_m_id}" readonly disabled placeholder="INPUT ADMIN ID"> <br>
 				<input type="password" name="a_m_pw" value="******" placeholder="INPUT ADMIN PW"> <br>
@@ -42,7 +42,7 @@
 					
 					<c:set var="gender" value="${signInedAdminMemberDto.a_m_gender}"></c:set>
 					<option value="M" <c:if test="${gender eq 'M' }"> selected </c:if>>Man</option>
-					<option value="W" <c:if test="${gender eq 'W' }"> selected </c:if>>>Woman</option>
+					<option value="W" <c:if test="${gender eq 'W' }"> selected </c:if>>Woman</option>
 				</select>
 				<br>
 				<input type="text" name="a_m_part" value="${signInedAdminMemberDto.a_m_part}" placeholder="INPUT ADMIN PART"> <br>

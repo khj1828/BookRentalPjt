@@ -15,7 +15,7 @@
 				<ul>
 					
 					
-					<li><a href="<c:url value='/admin/member/logoutConFirm'/>">로그아웃</a></li> 
+					<li><a href="<c:url value='/admin/member/logoutConfirm'/>">로그아웃</a></li> 
 					<li><a href="<c:url value='/admin/member/modifyAccountForm'/>">계정수정</a></li> 
 					
 					<c:if test="${signInedAdminMemberID eq 'super admin'}">

@@ -8,10 +8,15 @@
        <bean id="mailSender" class="org.springframework.mail.javamail.JavaMailSenderImpl">
        
 			<property name="host" value="smtp.gmail.com" />
-			<property name="host" value="587" />
+			<property name="port" value="587" />
 			<property name="username" value="khj1993118@gmail.com" />
-			<property name="username" value="비밀번호 조금있다" />
-			
+			<property name="password" value="gkruigtfkxygmoig" />
+			<property name="javamailProperties">
+				<props>
+					<prop key="mail.smtp.auth">true</prop>
+					<prop key="mail.smtp.starttls.enable">true</prop>
+				</props>
+			</property>
 		</bean>
 
 </beans>

@@ -43,7 +43,7 @@
 					<tbody>
 						<c:forEach var="item" items="${adminMemberDtos}">
 						<tr>
-							<td>${item.a_m_id}</<td>>
+							<td>${item.a_m_id}</td>
 							<td>${item.a_m_name}</td>
 							<td>${item.a_m_gender}</td>
 							<td>${item.a_m_part}</td>

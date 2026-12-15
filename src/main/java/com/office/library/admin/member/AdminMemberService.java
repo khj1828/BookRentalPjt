@@ -14,7 +14,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
-public class AdminMemberService {
+public class AdminMemberService implements IAdminMemberService {
 	
 	final private String CLASS_NAME = "[AdminMemberService] ";
 	
@@ -174,7 +174,7 @@ public class AdminMemberService {
 			if (result > 0) {
 				//4. 사용자한테 새 비밀번호 메일 발송
 				sendNewPasswordByMail(authenticatedAdminMemberDto.getA_m_mail(), newPassword);
-				
+				return result;
 			}
 		}
 		
@@ -182,7 +182,7 @@ public class AdminMemberService {
 		
 		
 		
-		return 0;
+		return result;
 	}
 	
 	//비밀번호 생성기

@@ -62,6 +62,16 @@ public class BookController {
 		
 		} 
 		
+		//to Service
+		int result = bookService.registerBookConfirm(bookDto);
+		
+		if (result == BookService.BOOK_ISBN_ALREADY_EXIST
+				||
+			result == BookService.BOOK_RESISTER_FAIL) {
+				
+			nextPage = "admin/book/register_book_ng";
+		}
+		
 		return nextPage;
 	}
 	

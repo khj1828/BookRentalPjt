@@ -45,8 +45,8 @@
 					<option value="1">ABLE</option>
 				</select> <br>
 				
-				<input type="file" name="file"> <br>
-				<input type="button" value="register book" onclick="registerBookForm()">
+				<input type="file" name="file"> <br>               
+				<input type="button" value="register book" onclick="registerBookForm();">
 				<input type="reset" value="reset">
 				</form>
 			</div>

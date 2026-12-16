@@ -1,9 +1,13 @@
 package com.office.library.book.admin;
 
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
 import com.office.library.book.BookDto;
@@ -41,25 +45,25 @@ public class BookDao {
 			args.add(bookDto.getB_thumbnail());
 		}
 		
-		sql = "b_name, ";
+		sql += "b_name, ";
 		args.add(bookDto.getB_name());
 		
-		sql = "b_author, ";
+		sql += "b_author, ";
 		args.add(bookDto.getB_author());
 		
-		sql = "b_publisher, ";
+		sql += "b_publisher, ";
 		args.add(bookDto.getB_publisher());
 		
-		sql = "b_publish_year, ";
+		sql += "b_publish_year, ";
 		args.add(bookDto.getB_publish_year());
 		
-		sql = "b_isbn, ";
+		sql += "b_isbn, ";
 		args.add(bookDto.getB_isbn());
 		
-		sql = "b_call_number, ";
+		sql += "b_call_number, ";
 		args.add(bookDto.getB_call_number());
 		
-		sql = "b_rental_able) ";
+		sql += "b_rental_able) ";
 		//args.add(bookDto.getB_rental_able() + "");
 		//args.add(String.valueOf(bookDto.getB_rental_able()));   //정석대로 int로 만들기
 		args.add(Integer.toString(bookDto.getB_rental_able()));
@@ -83,5 +87,91 @@ public class BookDao {
 		
 		return result;
 	}
+/*
+	public List<BookDto> selectBooksByBName(String b_name) {
+		System.out.println(CLASS_NAME.concat("selectBooksByBName"));
+		
+		String sql = "select * from tbl_book "
+					+ "where b_name like = ? "
+					+ "ordr by b_no DESC";
+			
+		List<BookDto> bookDtos = null;
+		try {
+			
+			bookDtos = jdbcTemplate.query(sql, new RowMapper<BookDto>() {
+				@Override
+				public BookDto mapRow(ResultSet rs, int rowNum) throws SQLException {
 
+
+					BookDto bookDto = new BookDto();
+					
+					bookDto.setB_no(rs.getInt("b_no"));
+					bookDto.setB_thumbnail(rs.getString("b_thumbnail"));
+					bookDto.setB_name(rs.getString("b_name"));
+					bookDto.setB_author(rs.getString("b_author"));
+					bookDto.setB_publisher(rs.getString("b_publisher"));
+					bookDto.setB_publish_year(rs.getString("b_publish_year"));
+					bookDto.setB_isbn(rs.getString("b_isbn"));
+					bookDto.setB_call_number(rs.getString("b_call_number"));
+					bookDto.setB_rental_able(rs.getInt("b_rental_able"));
+					bookDto.setB_reg_date(rs.getString("b_reg_date"));
+					bookDto.setB_mod_date(rs.getString("b_mod_date"));
+					
+					
+					
+					return null;
+				}
+			}, "% + b_name + %");
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+			
+		
+		
+		return bookDtos.size() > 0 ? bookDtos : null;
+	}
+*/
+	
+	public List<BookDto> selectBooksByBName(String b_name) {
+		System.out.println(CLASS_NAME.concat("selectBooksByBName"));
+		
+		String sql = "select * from tbl_book "
+					+ "where b_name like ? "
+					+ "order by b_no DESC";
+			
+		List<BookDto> bookDtos = new ArrayList<BookDto>();
+		try {
+			
+			RowMapper<BookDto> rowMapper = BeanPropertyRowMapper.newInstance(BookDto.class);
+			bookDtos = jdbcTemplate.query(sql, rowMapper, "%" + b_name + "%");
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+			
+		
+		
+		return bookDtos.size() > 0 ? bookDtos : null;
+	}
+
+	public BookDto selectBookByBNo(int b_no) {
+		System.out.println(CLASS_NAME.concat("selectBookByBNo"));
+		
+		String sql = "select * from tbl_book where b_no = ?";
+		
+		List<BookDto> bookDtos = new ArrayList<BookDto>();
+		
+		try {
+			RowMapper<BookDto> rowMapper = BeanPropertyRowMapper.newInstance(BookDto.class);
+			bookDtos = jdbcTemplate.query(sql,  rowMapper, b_no);
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+			
+		}
+		
+				
+		return bookDtos.size() > 0 ? bookDtos.get(0) : null;
+	}
 }

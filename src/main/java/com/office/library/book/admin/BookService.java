@@ -1,5 +1,7 @@
 package com.office.library.book.admin;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 import com.mysql.cj.protocol.x.SyncFlushDeflaterOutputStream;
@@ -46,5 +48,17 @@ public class BookService {
 			return BOOK_ISBN_ALREADY_EXIST;
 		}
 		
+	}
+
+	public List<BookDto> searchBookConfirm(String b_name) {
+		System.out.println(CLASS_NAME.concat("searchBookConfirm()"));
+		
+		return bookDao.selectBooksByBName(b_name);
+	}
+
+	public BookDto bookDetail(int b_no) {
+		System.out.println(CLASS_NAME.concat("bookDetail()"));		
+		
+		return bookDao.selectBookByBNo(b_no);
 	}
 }

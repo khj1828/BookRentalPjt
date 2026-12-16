@@ -29,7 +29,7 @@ public class UploadFileService {
 		//C:\\library\\upload\\adigj3lrigjidjfliw2riejrij.jpg
 		File saveFile = new File(uploadDir + uniqueName + fileExtension);
 		
-		if (saveFile.exists()) {
+		if (!saveFile.exists()) {
 			saveFile.mkdirs();
 		}
 		

@@ -4,7 +4,7 @@
 
 
 	const searchBookForm = () => {
-		consol.log('searchBookForm()');
+		console.log('searchBookForm()');
 		
 		let form = document.search_book_form;
 		if (form.b_name.value === '') {

@@ -2,9 +2,9 @@ package com.office.library.book.admin;
 
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.mysql.cj.protocol.x.SyncFlushDeflaterOutputStream;
 import com.office.library.book.BookDto;
 
 @Service
@@ -13,11 +13,12 @@ public class BookService {
 	final private String CLASS_NAME = "[BookService]";
 
 	final static public int BOOK_ISBN_ALREADY_EXIST = 0;  //이미등록된도서
-	final static public int BOOK_RESISTER_SUCCESS = 1;    //새 도서성공
-	final static public int BOOK_RESISTER_FAIL = -1;    //새 도서등록실패
+	final static public int BOOK_REGISTER_SUCCESS = 1;    //새 도서성공
+	final static public int BOOK_REGISTER_FAIL = -1;    //새 도서등록실패
 	
 	final private BookDao bookDao;
 	
+	@Autowired
 	public BookService(BookDao bookDao) {
 		this.bookDao = bookDao;
 	}
@@ -33,12 +34,12 @@ public class BookService {
 			if(result > 0) {
 				System.out.println(CLASS_NAME.concat("NEW BOOK RESISTER SUCESS!!()"));
 				
-				return BOOK_RESISTER_SUCCESS;
+				return BOOK_REGISTER_SUCCESS;
 				
 			} else {
 				System.out.println(CLASS_NAME.concat("NEW BOOK RESISTER FAIL!!()"));
 				
-				return BOOK_RESISTER_FAIL;
+				return BOOK_REGISTER_FAIL;
 				
 			}
 			

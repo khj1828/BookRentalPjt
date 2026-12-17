@@ -70,7 +70,7 @@ public class BookController {
 		
 		if (result == BookService.BOOK_ISBN_ALREADY_EXIST
 				||
-			result == BookService.BOOK_RESISTER_FAIL) {
+			result == BookService.BOOK_REGISTER_FAIL) {
 				
 			nextPage = "admin/book/register_book_ng";
 		}

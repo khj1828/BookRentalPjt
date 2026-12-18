@@ -143,7 +143,7 @@ public class BookController {
 	}
 	
 	/*
-	 * 도서수정확인
+	 * 도서수정확
 	 */
 	
 	@PostMapping("/modifyBookConfirm")

@@ -8,7 +8,7 @@
 
 <jsp:include page="../../include/title.jsp" />
 
-<link href="<c:url value='/resources/css/user/crate_account_form.css'/>" rel="stylesheet" type="text/css">
+<link href="<c:url value='/resources/css/user/create_account_form.css'/>" rel="stylesheet" type="text/css">
 <jsp:include page="../include/create_account_form_js.jsp" />
 
 </head>
@@ -28,11 +28,11 @@
 					<h3>CREATE ACCOUNT FOEM</h3>
 					
 				</div>
-				<div class="crate_account_form">
+				<div class="create_account_form">
 				
 					<form 
 						action="<c:url value='/user/member/createAccountConfirm'/>" 
-						name="crate_account_form" 
+						name="create_account_form" 
 						method="post">
 						
 					<input type="text" name="u_m_id" placeholder="Input new member ID"><br>

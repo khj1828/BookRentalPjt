@@ -10,12 +10,11 @@
 			alert('Input new member ID!!');
 			form.u_m_id.focus();
 			
-		} else if {
-			(form.u_m_pw.value === ''){
+		} else if (form.u_m_pw.value === '') {			
 			alert('Input new member PW!!');
 			form.u_m_pw.focus();
 			
-		} else if (form.u_m_pw_again.value === '') {
+		} else if (form.u_m_pw_again.value === '')  {			
 	        alert('Input new member PW AGAIN!!');
 	        form.u_m_pw_again.focus();
 	         

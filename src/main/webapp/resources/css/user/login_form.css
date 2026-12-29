@@ -25,18 +25,18 @@ section {
 	margin: 3px;
 }
 
-#section_wrap div.login_form input[type'button'],
-#section_wrap div.login_form input[type'reset'] {
+#section_wrap div.login_form input[type ='button'],
+#section_wrap div.login_form input[type ='reset'] {
 	width: 156px;
 }
 
-#section_wrap div.ohters {
+#section_wrap div.others {
 	width: 1024px;
 	margin: 50px auto;
 	text-align: center;
 }
 
-#section_wrap div.ohters a{
+#section_wrap div.others a{
 	display: inline-block;
 	width: 200px;
 	margin: 10px 0;

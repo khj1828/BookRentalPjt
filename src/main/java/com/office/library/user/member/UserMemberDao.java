@@ -1,6 +1,11 @@
 package com.office.library.user.member;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
 @Repository
@@ -56,6 +61,25 @@ public class UserMemberDao {
 		}
 		
 		return result;
+	}
+
+	public UserMemberDto selectUserByUMId(String u_m_id) {
+		System.out.println(CLASS_NAME.concat("selectUserByUMId()"));
+		
+		String sql = "select * from tbl_user_member where u_m_id = ?'";
+		List<UserMemberDto> UserMemberDtos = new ArrayList<UserMemberDto>();
+		
+		try {
+			RowMapper<UserMemberDto> rowmapper =
+					BeanPropertyRowMapper.newInstance(UserMemberDto.class);
+			UserMemberDtos = jdbcTemplate.query(sql, rowmapper, u_m_id);
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
+		
+		return UserMemberDtos.size() > 0 ? UserMemberDtos.get(0) : null;
 	}
 	
 }

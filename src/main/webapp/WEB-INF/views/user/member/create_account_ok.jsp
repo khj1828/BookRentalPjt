@@ -23,7 +23,7 @@
 		<div id="section_wrap">
 		
 			<div class="word">
-				<div class="large_banner">
+				
 				
 					<h3>CREATE ACCOUNT SUCCESS</h3>
 					
@@ -31,7 +31,7 @@
 				
 				<div class="login">
 				
-					<a href="<c:url value='/book/user/loginForm'/>">login</a>
+					<a href="<c:url value='/user/member/loginForm'/>">login</a>
 				
 				</div>
 			</div>

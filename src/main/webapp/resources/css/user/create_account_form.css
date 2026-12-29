@@ -30,8 +30,8 @@ section {
 	margin: 3px;
 }
 
-#section_wrap div.create_account_form input[type'button'],
-#section_wrap div.create_account_form input[type'reset'] {
+#section_wrap div.create_account_form input[type ='button'],
+#section_wrap div.create_account_form input[type ='reset'] {
 	width: 156px;
 }
 

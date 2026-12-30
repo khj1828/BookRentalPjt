@@ -8,7 +8,7 @@
 
 <jsp:include page="../../include/title.jsp" />
 
-<link href="<c:url value='/resources/css/user/crate_acount_result.css'/>" rel="stylesheet" type="text/css">
+<link href="<c:url value='/resources/css/user/crate_account_result.css'/>" rel="stylesheet" type="text/css">
 
 
 </head>

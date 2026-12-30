@@ -2,16 +2,16 @@
     pageEncoding="UTF-8"%>
 <script>
 
-	const login_form = () => {
-		console.log('loginform()')
+	const loginForm = () => {
+		console.log('loginForm()')
 		
 		let form = document.login_form;
 		if (form.u_m_id.value === ''){
-			alert('Input new member ID!!');
+			alert('INPUT USER ID!!');
 			form.u_m_id.focus();
 			
 		} else if (form.u_m_pw.value === '') {
-			alert('Input new member PW!!');
+			alert('INPUT USER PW!!');
 			form.u_m_pw.focus();
 			
 		   

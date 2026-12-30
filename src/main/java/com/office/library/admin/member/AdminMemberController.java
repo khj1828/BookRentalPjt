@@ -107,7 +107,8 @@ public class AdminMemberController {
 		
 		String nextPage = "redirect:/admin";
 		
-		session.invalidate();
+		//session.invalidate();  //무효화
+		session.removeAttribute("signInedAdminMemberID");
 		
 		return nextPage;
 		
@@ -176,7 +177,7 @@ public class AdminMemberController {
 		
 		Object obj = session.getAttribute("signInedAdminMemberID");
 		if (obj == null) {
-			nextPage = "redirect:/admin/member/listupAdmin";
+			nextPage = "redirect:/admin/member/loginForm";
 			return nextPage;
 		}
 		

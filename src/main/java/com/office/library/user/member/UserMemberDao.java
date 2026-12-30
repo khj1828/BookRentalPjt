@@ -66,7 +66,7 @@ public class UserMemberDao {
 	public UserMemberDto selectUserByUMId(String u_m_id) {
 		System.out.println(CLASS_NAME.concat("selectUserByUMId()"));
 		
-		String sql = "select * from tbl_user_member where u_m_id = ?'";
+		String sql = "select * from tbl_user_member where u_m_id = ?";
 		List<UserMemberDto> UserMemberDtos = new ArrayList<UserMemberDto>();
 		
 		try {

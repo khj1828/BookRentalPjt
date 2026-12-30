@@ -3,7 +3,7 @@
 <script>
 
 	function searchBookForm(){
-		console.lof('searchBookForm');
+		console.log('searchBookForm()');
 		
 		let form = document.search_book_form;
 	
